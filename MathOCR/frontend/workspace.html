@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace – MathOCR</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="workspace" class="app-body">
+
+  <!-- ===================== TOP NAVIGATION ===================== -->
+  <header class="navbar navbar-app" id="navbar">
+    <div class="container-wide nav-inner">
+      <a href="index.html" class="brand" aria-label="MathOCR home">
+        <span class="brand-mark">∑</span>
+        <span class="brand-text">Math<span class="brand-accent">OCR</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Workspace navigation">
+        <a href="workspace.html" class="nav-link active"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+        <button type="button" class="nav-link" id="newConversionNav"><i data-lucide="circle-plus"></i>New Conversion</button>
+        <a href="index.html#about" class="nav-link"><i data-lucide="info"></i>About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="status-pill status-checking" id="modelStatus" title="Checking the model…">
+          <span class="status-dot"></span><span class="status-text">Checking model…</span>
+        </span>
+        <button class="icon-btn" id="settingsBtn" aria-label="Server settings" title="Server settings">
+          <i data-lucide="settings"></i>
+        </button>
+        <div class="guest-chip" title="You are using MathOCR as a guest. Recent conversions are kept in this browser only.">
+          <span class="guest-avatar"><i data-lucide="user"></i></span>
+          <span class="guest-label">Guest</span>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ===================== HEADER ===================== -->
+    <section class="workspace-hero">
+      <div class="container-wide">
+        <span class="pill pill-soft"><i data-lucide="scan-line"></i> OCR Workspace</span>
+        <h1>Mathematical Expression <span class="text-gradient">Recognition</span></h1>
+        <p>Upload your handwritten or printed mathematical equation and convert it into editable LaTeX code.</p>
+      </div>
+    </section>
+
+    <div class="container-wide">
+      <!-- Shown when the model is not ready -->
+      <div class="model-banner hidden" id="modelBanner" role="status">
+        <i data-lucide="triangle-alert"></i>
+        <div>
+          <strong id="modelBannerTitle">The AI model is not ready</strong>
+          <p id="modelBannerText"></p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="bannerSettingsBtn"><i data-lucide="settings"></i>Server settings</button>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- ===================== LEFT: UPLOAD ===================== -->
+        <section class="panel upload-panel" id="upload" aria-labelledby="uploadTitle">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="panel-icon pi-purple"><i data-lucide="image-up"></i></span>
+              <div>
+                <h2 id="uploadTitle">Equation Image</h2>
+                <p>PNG, JPG, JPEG, WEBP, BMP, GIF or TIFF · up to <span id="maxSize">10</span> MB</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drop zone (empty state) -->
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload an equation image">
+            <div class="dropzone-art">
+              <span class="ring ring-1"></span>
+              <span class="ring ring-2"></span>
+              <span class="dropzone-icon"><i data-lucide="cloud-upload"></i></span>
+            </div>
+            <h3>Drag and drop your mathematical equation image here</h3>
+            <p>or <span class="link-text">browse files from your device</span></p>
+            <button type="button" class="btn btn-gradient btn-sm" id="browseBtn"><i data-lucide="folder-open"></i>Browse files</button>
+            <div class="format-chips">
+              <span>PNG</span><span>JPG</span><span>JPEG</span><span>WEBP</span><span>BMP</span>
+            </div>
+            <p class="paste-hint"><i data-lucide="clipboard"></i>Tip: you can also paste a screenshot with <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
+            <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff,image/*" hidden />
+          </div>
+
+          <!-- Preview (after choosing an image) -->
+          <div class="preview hidden" id="previewBox">
+            <div class="preview-frame checkerboard">
+              <img id="previewImage" alt="Selected equation image" />
+              <div class="scan-overlay hidden" id="scanOverlay"><span class="scan-line"></span></div>
+            </div>
+            <div class="file-meta">
+              <span class="file-icon"><i data-lucide="file-image"></i></span>
+              <div class="file-meta-text">
+                <strong id="fileName">equation.png</strong>
+                <span id="fileDetails">—</span>
+              </div>
+              <div class="file-actions">
+                <button type="button" class="icon-btn" id="replaceBtn" title="Select another image" aria-label="Select another image"><i data-lucide="refresh-cw"></i></button>
+                <button type="button" class="icon-btn danger" id="removeBtn" title="Remove image" aria-label="Remove image"><i data-lucide="trash-2"></i></button>
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <span class="toggle">
+                <input type="checkbox" id="cleanUpToggle" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              </span>
+              <span class="toggle-text">
+                <strong>Photo clean-up</strong>
+                <small>For phone photos of paper: removes shadows and crops empty space. Leave off for screenshots.</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="alert alert-error hidden" id="uploadError" role="alert">
+            <i data-lucide="circle-alert"></i><span id="uploadErrorText"></span>
+          </div>
+
+          <button type="button" class="btn btn-gradient btn-xl btn-block" id="recognizeBtn" disabled>
+            <span class="btn-label"><i data-lucide="sparkles"></i>Recognize Equation</span>
+            <span class="btn-loading"><span class="spinner"></span><span id="loadingText">Recognizing…</span></span>
+          </button>
+
+          <div class="progress hidden" id="progressBox" aria-live="polite">
+            <div class="progress-bar"><span></span></div>
+            <ol class="progress-steps" id="progressSteps">
+              <li data-step="0">Uploading image</li>
+              <li data-step="1">Preparing image</li>
+              <li data-step="2">Running AI model</li>
+              <li data-step="3">Generating LaTeX</li>
+            </ol>
+            <p class="progress-time"><i data-lucide="clock"></i><span id="elapsed">0.0</span> s elapsed</p>
+          </div>
+        </section>
+
+        <!-- ===================== RIGHT: RESULTS ===================== -->
+        <section class="results-column" aria-label="Recognition results">
+          <!-- Empty state -->
+          <div class="panel empty-state" id="emptyState">
+            <div class="empty-art">
+              <span class="empty-symbol">∫</span>
+              <span class="empty-symbol">√</span>
+              <span class="empty-symbol">∑</span>
+            </div>
+            <h3>Your result will appear here</h3>
+            <p>Upload an equation image and click <strong>Recognize Equation</strong>. You will see the rendered equation and its editable LaTeX code.</p>
+            <button type="button" class="btn btn-outline btn-sm" id="typeManuallyBtn"><i data-lucide="keyboard"></i>Or type LaTeX yourself</button>
+          </div>
+
+          <!-- Results -->
+          <div class="results hidden" id="results">
+            <!-- A. Mathematical preview -->
+            <article class="panel preview-panel">
+              <div class="panel-head">
+                <div class="panel-title">
+                  <span class="panel-icon pi-blue"><i data-lucide="eye"></i></span>
+                  <div>
+                    <h2>Mathematical Preview</h2>
+                    <p>Rendered from the LaTeX code below and updated as you edit</p>
+                  </div>
+                </div>
+                <span class="badge badge-success hidden" id="editedBadge"><i data-lucide="pencil"></i>Edited</span>
+              </div>
+              <div class="math-output" id="mathOutput"></div>
+              <div class="latex-error hidden" id="latexError">
+                <i data-lucide="triangle-alert"></i>
+                <div><strong>Invalid LaTeX</strong><span id="latexErrorText"></span></div>
+              </div>
+              <div class="result-meta" id="resultMeta"></div>
+            </article>
+
+            <!-- B. Generated LaTeX code -->
+            <article class="panel code-panel">
+              <div class="panel-head">
+                <div class="panel-title">
+                  <span class="panel-icon pi-pink"><i data-lucide="braces"></i></span>
+                  <div>
+                    <h2>Generated LaTeX Code</h2>
+                    <p>Edit the code; the preview updates automatically</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="editor-toolbar">
+                <button type="button" class="tool-btn" id="copyBtn"><i data-lucide="copy"></i>Copy</button>
+                <button type="button" class="tool-btn" id="selectAllBtn"><i data-lucide="text-select"></i>Select all</button>
+                <button type="button" class="tool-btn" id="clearBtn"><i data-lucide="eraser"></i>Clear</button>
+                <button type="button" class="tool-btn" id="resetBtn"><i data-lucide="rotate-ccw"></i>Original</button>
+                <span class="toolbar-spacer"></span>
+                <span class="char-count" id="charCount">0 characters</span>
+              </div>
+
+              <div class="code-editor">
+                <div class="editor-gutter" id="gutter" aria-hidden="true">1</div>
+                <div class="editor-stack">
+                  <pre class="editor-highlight" aria-hidden="true"><code id="highlight"></code></pre>
+                  <textarea id="latexInput" class="editor-input" spellcheck="false" autocomplete="off"
+                    autocapitalize="off" aria-label="LaTeX code" placeholder="\frac{d}{dx} x^{2} = 2x"></textarea>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button type="button" class="btn btn-gradient" id="copyMainBtn"><i data-lucide="copy"></i>Copy LaTeX</button>
+                <button type="button" class="btn btn-dark" id="downloadBtn"><i data-lucide="download"></i>Download LaTeX (.tex)</button>
+                <button type="button" class="btn btn-outline" id="newBtn"><i data-lucide="image-plus"></i>Upload another image</button>
+                <button type="button" class="btn btn-ghost-danger" id="clearResultBtn"><i data-lucide="x"></i>Clear result</button>
+              </div>
+            </article>
+
+            <details class="panel processed-panel" id="processedPanel">
+              <summary><i data-lucide="scan-eye"></i>Image sent to the model <span class="summary-hint">(after preprocessing)</span></summary>
+              <div class="processed-body">
+                <div class="preview-frame checkerboard small"><img id="processedImage" alt="Image after preprocessing" /></div>
+                <ul class="step-chips" id="stepChips"></ul>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== RECENT CONVERSIONS ===================== -->
+      <section class="panel history-panel" aria-labelledby="historyTitle">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon pi-cyan"><i data-lucide="history"></i></span>
+            <div>
+              <h2 id="historyTitle">Recent Conversions</h2>
+              <p>Saved in this browser only · click one to open it again</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost-danger btn-sm hidden" id="clearHistoryBtn"><i data-lucide="trash-2"></i>Clear all</button>
+        </div>
+        <div class="history-grid" id="historyGrid"></div>
+        <div class="history-empty" id="historyEmpty">
+          <i data-lucide="inbox"></i>
+          <p>No conversions yet. Your recognised equations will be listed here.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer footer-compact">
+    <div class="container-wide footer-bottom">
+      <span>© <span id="year"></span> MathOCR · Mathematical Optical Character Recognition</span>
+      <span>Model: <a href="https://huggingface.co/ericmrib/math-ocr" target="_blank" rel="noopener">ericmrib/math-ocr</a></span>
+    </div>
+  </footer>
+
+  <!-- ===================== SETTINGS DIALOG ===================== -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="settingsTitle"><i data-lucide="server"></i>Server settings</h3>
+        <button class="icon-btn" id="closeSettings" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <p class="modal-text">
+        Address of the MathOCR backend. Leave it empty to use the server that opened this page.
+        If the model runs on Google Colab, paste the <code>https://…trycloudflare.com</code> address here.
+      </p>
+      <label class="field">
+        <span>Backend address</span>
+        <input type="url" id="apiUrlInput" placeholder="http://127.0.0.1:8000" />
+      </label>
+      <div class="connection-result hidden" id="connectionResult"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="testConnectionBtn"><i data-lucide="plug-zap"></i>Test connection</button>
+        <button class="btn btn-gradient" id="saveSettingsBtn"><i data-lucide="save"></i>Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toasts" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

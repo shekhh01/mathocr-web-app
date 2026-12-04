@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathOCR – Turn Mathematical Equations into Digital Text</title>
+  <meta name="description" content="MathOCR converts handwritten and printed mathematical expressions into editable LaTeX code using AI-powered mathematical recognition." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="landing">
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="navbar navbar-dark" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="MathOCR home">
+        <span class="brand-mark">∑</span>
+        <span class="brand-text">Math<span class="brand-accent">OCR</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#features" class="nav-link" data-section="features">Features</a>
+        <a href="#how-it-works" class="nav-link" data-section="how-it-works">How It Works</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="workspace.html" class="btn btn-gradient nav-cta-mobile"><i data-lucide="rocket"></i>Get Started</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="workspace.html" class="btn btn-gradient btn-sm nav-cta"><i data-lucide="rocket"></i>Get Started</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+    <div class="hero-glow glow-3"></div>
+    <div class="hero-grid-bg"></div>
+    <div class="floating-symbols" aria-hidden="true">
+      <span class="sym s1">∫</span>
+      <span class="sym s2">∑</span>
+      <span class="sym s3">π</span>
+      <span class="sym s4">√</span>
+      <span class="sym s5">∂</span>
+      <span class="sym s6">∞</span>
+      <span class="sym s7">Δ</span>
+      <span class="sym s8">θ</span>
+    </div>
+
+    <div class="container hero-layout">
+      <div class="hero-copy reveal">
+        <span class="pill pill-glass"><i data-lucide="sparkles"></i> AI-powered mathematical recognition</span>
+        <h1>Turn Mathematical Equations into <span class="text-gradient">Digital Text</span></h1>
+        <p class="hero-subtitle">
+          Convert handwritten and printed mathematical expressions into editable LaTeX code using AI-powered mathematical recognition.
+        </p>
+        <div class="hero-buttons">
+          <a href="workspace.html#upload" class="btn btn-gradient btn-lg"><i data-lucide="cloud-upload"></i>Upload Image</a>
+          <a href="workspace.html" class="btn btn-glass btn-lg"><i data-lucide="wand-sparkles"></i>Try MathOCR</a>
+        </div>
+        <ul class="hero-points">
+          <li><i data-lucide="circle-check"></i>Handwritten &amp; printed</li>
+          <li><i data-lucide="circle-check"></i>Editable LaTeX</li>
+          <li><i data-lucide="circle-check"></i>Live preview</li>
+        </ul>
+      </div>
+
+      <!-- Image to LaTeX illustration -->
+      <div class="hero-visual reveal">
+        <div class="convert-demo glass">
+          <div class="demo-header">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="demo-title">mathocr — recognition</span>
+          </div>
+
+          <div class="demo-step">
+            <span class="demo-label"><i data-lucide="image"></i>Input image</span>
+            <img src="assets/handwritten-sample.svg" alt="Handwritten integral of x squared from 0 to 1 equals one third" class="demo-image" />
+          </div>
+
+          <div class="demo-arrow">
+            <span class="scan-chip"><i data-lucide="scan-line"></i>AI model</span>
+          </div>
+
+          <div class="demo-step">
+            <span class="demo-label"><i data-lucide="braces"></i>LaTeX output</span>
+            <pre class="demo-code"><code id="demoCode"></code><span class="caret"></span></pre>
+          </div>
+
+          <div class="demo-step">
+            <span class="demo-label"><i data-lucide="eye"></i>Rendered preview</span>
+            <div class="demo-preview" id="demoPreview" data-latex="\int_{0}^{1} x^{2} \, dx = \frac{1}{3}"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero-stats reveal">
+      <div class="stat"><strong>76K</strong><span>equations used to fine-tune the model</span></div>
+      <div class="stat"><strong>LaTeX</strong><span>ready for Overleaf, Word &amp; papers</span></div>
+      <div class="stat"><strong>Live</strong><span>preview while you edit</span></div>
+      <div class="stat"><strong>.tex</strong><span>one-click download</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="pill pill-soft"><i data-lucide="layers"></i> Features</span>
+        <h2>Everything you need to <span class="text-gradient">digitise math</span></h2>
+        <p>From a photo of your notes to clean LaTeX code you can paste anywhere.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon fi-purple"><i data-lucide="brain-circuit"></i></div>
+          <h3>AI-Powered Recognition</h3>
+          <p>Uses the <strong>ericmrib/math-ocr</strong> model, a vision-language model fine-tuned to read equations.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon fi-blue"><i data-lucide="pen-line"></i></div>
+          <h3>Handwritten Equation Recognition</h3>
+          <p>Photograph equations from notebooks or whiteboards. Optional clean-up removes shadows and empty space.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon fi-cyan"><i data-lucide="printer"></i></div>
+          <h3>Printed Formula Recognition</h3>
+          <p>Capture formulas from textbooks, lecture slides, PDFs and screenshots.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon fi-pink"><i data-lucide="braces"></i></div>
+          <h3>LaTeX Conversion</h3>
+          <p>Get standard LaTeX that works in Overleaf, research papers, assignments and slides.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon fi-indigo"><i data-lucide="eye"></i></div>
+          <h3>Live Mathematical Preview</h3>
+          <p>See the equation rendered beautifully with KaTeX, updated instantly as you type.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon fi-teal"><i data-lucide="download"></i></div>
+          <h3>Easy Editing and Downloading</h3>
+          <p>Fix anything in the code editor, then copy it or download a ready-to-compile <code>.tex</code> file.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="section section-tinted" id="how-it-works">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="pill pill-soft"><i data-lucide="route"></i> How It Works</span>
+        <h2>From image to LaTeX in <span class="text-gradient">four steps</span></h2>
+        <p>A simple workflow designed for students, teachers and researchers.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step-card reveal">
+          <span class="step-num">01</span>
+          <div class="step-icon"><i data-lucide="cloud-upload"></i></div>
+          <h3>Upload an equation image</h3>
+          <p>Drag and drop or browse for a PNG or JPG of a handwritten or printed equation.</p>
+        </li>
+        <li class="step-card reveal">
+          <span class="step-num">02</span>
+          <div class="step-icon"><i data-lucide="scan-line"></i></div>
+          <h3>AI recognises the expression</h3>
+          <p>The image is checked, prepared and read by the math-ocr model on the server.</p>
+        </li>
+        <li class="step-card reveal">
+          <span class="step-num">03</span>
+          <div class="step-icon"><i data-lucide="braces"></i></div>
+          <h3>Convert it into LaTeX code</h3>
+          <p>The model writes the equation as LaTeX code, ready for any document.</p>
+        </li>
+        <li class="step-card reveal">
+          <span class="step-num">04</span>
+          <div class="step-icon"><i data-lucide="file-down"></i></div>
+          <h3>Preview, edit and download</h3>
+          <p>Check the rendered preview, correct anything, then copy or download.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section" id="about">
+    <div class="container about-layout">
+      <div class="about-copy reveal">
+        <span class="pill pill-soft"><i data-lucide="info"></i> About MathOCR</span>
+        <h2>Stop retyping equations <span class="text-gradient">by hand</span></h2>
+        <p>
+          Typing mathematical equations into a computer is slow and error-prone, and ordinary OCR tools cannot
+          understand fractions, integrals, limits or superscripts. MathOCR (Mathematical Optical Character Recognition)
+          solves this by reading an image of an equation and producing editable LaTeX code.
+        </p>
+        <p>
+          MathOCR is a capstone project. It uses an existing pretrained model from Hugging Face rather than training
+          a new one, and it always lets you check and correct the result before you use it.
+        </p>
+        <a href="workspace.html" class="btn btn-gradient"><i data-lucide="arrow-right"></i>Open the workspace</a>
+      </div>
+
+      <div class="audience-grid">
+        <div class="audience-card reveal">
+          <i data-lucide="graduation-cap"></i>
+          <h3>Students</h3>
+          <p>Turn handwritten solutions into neat digital assignments.</p>
+        </div>
+        <div class="audience-card reveal">
+          <i data-lucide="notebook-pen"></i>
+          <h3>Teachers</h3>
+          <p>Prepare clean mathematical notes and worksheets faster.</p>
+        </div>
+        <div class="audience-card reveal">
+          <i data-lucide="presentation"></i>
+          <h3>Lecturers</h3>
+          <p>Move board work into slides and academic material.</p>
+        </div>
+        <div class="audience-card reveal">
+          <i data-lucide="microscope"></i>
+          <h3>Researchers</h3>
+          <p>Write equations for papers without retyping them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="section section-cta">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div>
+          <h2>Ready to convert your first equation?</h2>
+          <p>Upload an image and get editable LaTeX code in seconds.</p>
+        </div>
+        <a href="workspace.html#upload" class="btn btn-white btn-lg"><i data-lucide="cloud-upload"></i>Upload Image</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">∑</span>
+          <span class="brand-text">Math<span class="brand-accent">OCR</span></span>
+        </a>
+        <p>Mathematical Optical Character Recognition: converting handwritten and printed equations into editable LaTeX code.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="footer-col">
+        <h4>Workspace</h4>
+        <a href="workspace.html">Dashboard</a>
+        <a href="workspace.html#upload">New Conversion</a>
+        <a href="https://huggingface.co/ericmrib/math-ocr" target="_blank" rel="noopener">The AI model</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> MathOCR. Capstone project.</span>
+      <span>Built with FastAPI, Hugging Face and KaTeX</span>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toasts" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

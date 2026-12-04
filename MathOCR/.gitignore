@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Model weights / caches (downloaded automatically, several GB)
+*.safetensors
+*.bin
+.cache/
+
+# Editors and OS
+.idea/
+.DS_Store
+Thumbs.db
+*.log
